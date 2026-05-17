@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Vilera creates luxury press-on nail sets with glossy editorial finishes, salon-quality detail, and effortless application."
+    >
+    <title>Vilera | Luxury Press-On Nails</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <a class="brand" href="#home" aria-label="Vilera home">
+        <span>Vilera</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="cart-link" href="#cart" aria-label="Open cart">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 7h14l-1.6 8.4a2 2 0 0 1-2 1.6H9.1a2 2 0 0 1-2-1.7L5.3 4H2"></path>
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="18" cy="21" r="1"></circle>
+        </svg>
+        <span id="cartCount">0</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="hero page-section" id="home">
+        <div class="hero-media">
+          <img src="hero-banner/vilera-hero-banner.png" alt="Vilera luxury press-on nail campaign">
+        </div>
+        <div class="hero-cta reveal">
+          <a class="button button-glass" href="#shop">Shop Nail Sets</a>
+        </div>
+      </section>
+
+      <section class="section editorial-intro reveal" aria-labelledby="intro-title">
+        <div>
+          <p class="eyebrow">Luxury press-on nail sets</p>
+          <h1 id="intro-title">Luxury nails, made effortless.</h1>
+        </div>
+        <div class="intro-copy">
+          <p>
+            Premium press-on nail sets designed to bring polish, confidence, and presence to every detail.
+          </p>
+          <a class="button button-primary" href="#shop">Shop Nail Sets</a>
+        </div>
+      </section>
+
+      <section class="section intro-strip reveal" aria-label="Vilera product promises">
+        <div>
+          <strong>Reusable</strong>
+          <span>Designed for repeat styling moments.</span>
+        </div>
+        <div>
+          <strong>Salon-quality finish</strong>
+          <span>Gloss, shape, and detail without the appointment.</span>
+        </div>
+        <div>
+          <strong>Easy application</strong>
+          <span>Luxury press-on sets for polished days and dramatic nights.</span>
+        </div>
+      </section>
+
+      <section class="section page-section" id="featured">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Featured nail sets</p>
+          <h2>Gloss-first essentials with editorial presence.</h2>
+          <a href="#shop">Shop all press-ons</a>
+        </div>
+        <div class="product-grid" id="featuredProducts"></div>
+      </section>
+
+      <section class="editorial-band reveal">
+        <img class="sunlight-editorial" src="lifestyle/golden-hour-editorial.png" alt="Golden hour Vilera press-on nail editorial">
+        <div>
+          <p class="eyebrow">Styled in sunlight</p>
+          <h2>Bright, glossy nail moments made to catch every gesture.</h2>
+          <p>
+            Vilera sets are shaped for expression: polished enough for the close-up, easy enough for the everyday.
+          </p>
+        </div>
+      </section>
+
+      <section class="section page-section" id="shop">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Shop press-on nails</p>
+          <h2>Nail sets for every finish, mood, and statement.</h2>
+          <div class="filter-pills" id="shopFilters" aria-label="Filter products by collection"></div>
+        </div>
+        <div class="product-grid all-products" id="shopProducts"></div>
+      </section>
+
+      <section class="section page-section collections-section" id="collections">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Collections</p>
+          <h2>Curated nail aesthetics with a luxury finish.</h2>
+        </div>
+        <div class="collection-grid" id="collectionGrid"></div>
+      </section>
+
+      <section class="editorial-split reveal">
+        <div>
+          <p class="eyebrow">Nail styling</p>
+          <h2>Choose the set like you choose the mood.</h2>
+          <p>
+            Chrome for reflection, nude for quiet polish, plum for evening elegance, and statement details for the moments that want more.
+          </p>
+          <a class="button button-primary" href="#shop">Find your finish</a>
+        </div>
+        <img src="lifestyle/editorial-lifestyle.png" alt="Editorial Vilera press-on nail styling campaign">
+      </section>
+
+      <section class="section page-section" id="best-sellers">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Best sellers</p>
+          <h2>Most-loved luxury press-on sets.</h2>
+        </div>
+        <div class="product-grid" id="bestSellers"></div>
+      </section>
+
+      <section class="section page-section detail-view" id="product" hidden>
+        <div id="productDetail"></div>
+      </section>
+
+      <section class="section page-section cart-view" id="cart">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Cart</p>
+          <h2>Your Vilera nail wardrobe.</h2>
+        </div>
+        <div class="cart-layout">
+          <div class="cart-items" id="cartItems"></div>
+          <aside class="cart-summary">
+            <p class="eyebrow">Order summary</p>
+            <div class="summary-line">
+              <span>Subtotal</span>
+              <strong id="cartSubtotal">$0</strong>
+            </div>
+            <div class="summary-line">
+              <span>Shipping</span>
+              <strong id="cartShipping">$0</strong>
+            </div>
+            <div class="summary-line">
+              <span>Estimated tax</span>
+              <strong id="cartTax">$0</strong>
+            </div>
+            <div class="summary-line summary-total">
+              <span>Total</span>
+              <strong id="cartTotal">$0</strong>
+            </div>
+            <a class="button button-primary full-width" href="#checkout">Checkout</a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section page-section checkout-view" id="checkout">
+        <div class="checkout-shell reveal">
+          <div>
+            <p class="eyebrow">Checkout</p>
+            <h2>Complete your nail set order.</h2>
+            <p>
+              A polished checkout flow for the full Vilera experience, from product selection to final confirmation.
+            </p>
+          </div>
+          <form class="checkout-form" id="checkoutForm">
+            <div class="checkout-group">
+              <h3>Customer information</h3>
+              <label>
+                Full name
+                <input type="text" name="name" autocomplete="name" required>
+              </label>
+              <label>
+                Email
+                <input type="email" name="email" autocomplete="email" required>
+              </label>
+              <label>
+                Phone
+                <input type="tel" name="phone" autocomplete="tel" required>
+              </label>
+            </div>
+            <div class="checkout-group">
+              <h3>Shipping address</h3>
+              <label>
+                Address
+                <input type="text" name="address" autocomplete="street-address" required>
+              </label>
+              <div class="form-row">
+                <label>
+                  City
+                  <input type="text" name="city" autocomplete="address-level2" required>
+                </label>
+                <label>
+                  ZIP
+                  <input type="text" name="zip" autocomplete="postal-code" required>
+                </label>
+              </div>
+            </div>
+            <div class="checkout-group">
+              <h3>Delivery method</h3>
+              <label class="delivery-option">
+                <input type="radio" name="delivery" value="standard" checked>
+                <span>
+                  <strong>Standard delivery</strong>
+                  <small>3-5 business days · Complimentary</small>
+                </span>
+              </label>
+              <label class="delivery-option">
+                <input type="radio" name="delivery" value="express">
+                <span>
+                  <strong>Express delivery</strong>
+                  <small>1-2 business days · $8</small>
+                </span>
+              </label>
+            </div>
+            <div class="checkout-group checkout-order">
+              <h3>Order summary</h3>
+              <div id="checkoutItems"></div>
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <strong id="checkoutSubtotal">$0</strong>
+              </div>
+              <div class="summary-line">
+                <span>Delivery</span>
+                <strong id="checkoutShipping">$0</strong>
+              </div>
+              <div class="summary-line">
+                <span>Estimated tax</span>
+                <strong id="checkoutTax">$0</strong>
+              </div>
+              <div class="summary-line summary-total">
+                <span>Total</span>
+                <strong id="checkoutTotal">$0</strong>
+              </div>
+            </div>
+            <button class="button button-primary full-width" type="submit">Continue to Stripe Checkout</button>
+            <p class="form-note" id="checkoutMessage" role="status"></p>
+          </form>
+        </div>
+      </section>
+
+      <section class="section page-section about-section" id="about">
+        <div class="about-copy reveal">
+          <p class="eyebrow">About Vilera</p>
+          <h2>Luxury press-ons for expressive nail details.</h2>
+          <p>
+            Vilera was created to transform nail details into moments of presence.
+          </p>
+          <p>
+            Inspired by editorial fashion, modern femininity, and luxury self-expression, Vilera designs premium press-on nail sets that combine elegance with individuality.
+          </p>
+          <p>
+            Every set is designed to feel polished, expressive, cinematic, and effortlessly confident.
+          </p>
+        </div>
+        <div class="about-panel reveal">
+          <span>Press-on nail essentials</span>
+          <strong>Glossy finish, easy application, luxury styling.</strong>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <span>Vilera</span>
+        <p>Luxury press-on nail sets for polished, expressive styling.</p>
+      </div>
+      <nav aria-label="Footer navigation">
+        <a href="#shop">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">About</a>
+        <a href="#home" data-back-top>Back to top</a>
+      </nav>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
