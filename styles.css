@@ -1069,17 +1069,32 @@ input:focus {
   }
 
   .hero {
-    min-height: 72svh;
-    align-items: end;
+    min-height: auto;
+    display: block;
+  }
+
+  .hero-media {
+    position: relative;
+    inset: auto;
+  }
+
+  .hero-media::after {
+    background: linear-gradient(0deg, rgba(11, 11, 13, 0.26), transparent 42%);
   }
 
   .hero-media img {
-    object-position: center top;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center;
   }
 
   .hero-cta {
+    position: absolute;
+    inset: auto 16px 18px;
+    width: auto;
     justify-content: center;
-    padding-bottom: 22px;
+    padding: 0;
   }
 
   .hero-cta .button {

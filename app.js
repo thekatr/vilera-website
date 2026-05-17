@@ -114,9 +114,9 @@ const money = (value) => `$${value}`;
 const byId = (id) => document.getElementById(id);
 const productById = (id) => products.find((product) => product.id === id);
 const TAX_RATE = 0.0825;
-const CHECKOUT_ENDPOINT = window.location.port === "4242"
-  ? "/create-checkout-session"
-  : "http://127.0.0.1:4242/create-checkout-session";
+const CHECKOUT_ENDPOINT = ["127.0.0.1", "localhost"].includes(window.location.hostname) && window.location.port !== "4242"
+  ? "http://127.0.0.1:4242/create-checkout-session"
+  : "/create-checkout-session";
 const DELIVERY_OPTIONS = {
   standard: { label: "Standard delivery", amount: 0 },
   express: { label: "Express delivery", amount: 8 },
